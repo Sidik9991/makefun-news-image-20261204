@@ -1,4 +1,4 @@
-# render04.py — draws the 4 December 2026 morning atlas edition (1024x1024).
+# render04.py — draws the 4 December 2026 FULL-DAY atlas edition (1024x1024).
 # Pure PIL, stdlib + Pillow only, fully deterministic: fixed seed, no network,
 # no timestamps in the image. Run: python3 render04.py [out.png]
 import sys
@@ -205,6 +205,33 @@ def scene(draw, key, x, y, w, h):
                      fill=(29, 78, 180), outline=INK)
         draw.line([(cx - w * 0.14, cy + h * 0.02), (cx - w * 0.02, cy + h * 0.14), (cx + w * 0.16, cy - h * 0.12)],
                   fill=(255, 255, 255), width=4)
+    elif key == "flag":
+        # Tricolour flag (yellow / blue / red horizontal bands) on a pole,
+        # light sky, small sun — Caracas / González return lead.
+        draw.rectangle([x, y, x + w, y + h], fill=(214, 228, 240))
+        cx, cy, r = x + w * 0.80, y + h * 0.24, h * 0.13
+        draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(245, 150, 40))
+        px = x + w * 0.20
+        draw.line([px, y + h * 0.14, px, y + h * 0.92], fill=INK, width=3)
+        fw, fh = w * 0.56, h * 0.52
+        fx, fy = px + 3, y + h * 0.14
+        draw.rectangle([fx, fy, fx + fw, fy + fh / 3], fill=(252, 209, 22))
+        draw.rectangle([fx, fy + fh / 3, fx + fw, fy + 2 * fh / 3], fill=(0, 56, 147))
+        draw.rectangle([fx, fy + 2 * fh / 3, fx + fw, fy + fh], fill=(207, 20, 43))
+        draw.rectangle([x, y + h * 0.92, x + w, y + h], fill=(120, 120, 116))
+    elif key == "nuclear":
+        # Dark slate background, atom nucleus + three elliptical orbits.
+        draw.rectangle([x, y, x + w, y + h], fill=(38, 44, 58))
+        cx, cy = x + w * 0.5, y + h * 0.52
+        rx, ry = w * 0.36, h * 0.30
+        draw.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], outline=(200, 120, 60), width=2)
+        draw.ellipse([cx - rx * 0.45, cy - ry * 1.05, cx + rx * 0.45, cy + ry * 1.05],
+                     outline=(220, 170, 60), width=2)
+        draw.ellipse([cx - rx * 1.05, cy - ry * 0.45, cx + rx * 1.05, cy + ry * 0.45],
+                     outline=(180, 80, 60), width=2)
+        draw.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], fill=(245, 150, 40))
+        for ex, ey in [(cx + rx, cy), (cx - rx * 0.45, cy - ry * 1.05), (cx + rx * 1.05, cy)]:
+            draw.ellipse([ex - 3, ey - 3, ex + 3, ey + 3], fill=(255, 220, 130))
 
 
 # ---------------------------------------------------------------- map
@@ -241,7 +268,9 @@ PINS = {
     10: (34.5, 31.5),   # Gaza
     11: (34.8, 40.5),   # Çorum
     12: (-97.8, 31.1),  # Fort Hood, Texas
-    13: (-16.0, 20.0),  # Dakar / Canary Islands
+    13: (-66.9, 10.5),  # Caracas
+    14: (43.3, 54.9),   # Sarov
+    15: (114.2, 22.3),  # Hong Kong
 }
 
 
@@ -283,12 +312,12 @@ def render(out_path):
     d.text(((W - d.textlength(ds, font=f_date)) / 2, y), ds, font=f_date, fill=INK)
     y = 116
     f_sub = font(SANS, 12)
-    sub = "FRIDAY  •  MORNING EDITION  —  THE DAY'S WORLD NEWS IN ONE IMAGE"
+    sub = "FRIDAY  •  FULL-DAY EDITION  —  THE DAY'S WORLD NEWS IN ONE IMAGE"
     d.text(((W - d.textlength(sub, font=f_sub)) / 2, y), sub, font=f_sub, fill=GREY)
     y = 138
     d.line([(16, y), (W - 16, y)], fill=INK, width=2)
     f_spec = font(SANS_B, 11)
-    spec = "39 DATED STORIES  •  11 REGIONS  •  15 PICTURED  •  ALL STORIES DATED 4 DEC 2026  •  DATE-CHECKED"
+    spec = "41 DATED STORIES  •  13 REGIONS  •  15 PICTURED  •  ALL STORIES DATED 4 DEC 2026  •  DATE-CHECKED"
     d.text(((W - d.textlength(spec, font=f_spec)) / 2, y + 5), spec, font=f_spec, fill=INK)
     d.line([(16, y + 24), (W - 16, y + 24)], fill=INK, width=2)
 
@@ -334,18 +363,18 @@ def render(out_path):
             d.text((tx, hy + 1), ln, font=f_s, fill=(40, 40, 40))
             hy += int(f_s.size * 1.25)
 
-    # ---- digest: 24 more stories, two columns, one line each
+    # ---- digest: 26 more stories, two columns, one line each
     dy = 626
     f_dh = font(SANS_B, 12)
-    d.text((16, dy), "THE DAY IN BRIEF — 24 MORE STORIES, ALL 4 DECEMBER 2026", font=f_dh, fill=INK)
+    d.text((16, dy), "THE DAY IN BRIEF — 26 MORE STORIES, ALL 4 DECEMBER 2026", font=f_dh, fill=INK)
     d.line([(16, dy + 17), (W - 16, dy + 17)], fill=INK, width=1)
     col_w = 484
     f_tag = font(SANS_B, 9)
     for i, (region, text) in enumerate(D.DIGEST):
-        col = i // 12
-        row = i % 12
+        col = i // 13
+        row = i % 13
         x = 16 + col * (col_w + 8)
-        yy = dy + 24 + row * 14
+        yy = dy + 24 + row * 13
         tag = region + "  "
         d.text((x, yy), tag, font=f_tag, fill=RED)
         tx = x + d.textlength(tag, font=f_tag)
@@ -354,7 +383,7 @@ def render(out_path):
 
     # ---- bottom: map + region bar (left), timeline + date check (right)
     by = 824
-    d.text((16, by), "WORLD MAP — PINNED STORIES 1–13", font=font(SANS_B, 11), fill=INK)
+    d.text((16, by), "WORLD MAP — PINNED STORIES 1–15", font=font(SANS_B, 11), fill=INK)
     draw_map(d, 16, by + 18, 524, 138)
     ry = by + 162
     f_reg = font(SANS, 9)

@@ -1,46 +1,61 @@
-# data04.py — story data for the 4 December 2026 morning atlas edition.
-# Every story was first reported on Friday 4 December 2026 (see RESEARCH.md).
-# Fields: region, kicker, headline, summary, scene (drawn-picture key),
-# pin (map pin number, 0 = no pin), utc (timeline hour or None).
+# data04fd.py — story data for the 4 December 2026 FULL-DAY atlas edition.
+# Fresh data, researched 4 Dec 2026 ~13:15 UTC (20:15 WIB) from BBC/Reuters
+# wires, market wires and assembly digests. Every story happened on, or was
+# first reported on, Friday 4 December 2026 — see RESEARCH-FULLDAY.md for
+# the date-boundary notes (Kyiv mall hit, Huang hearing, Sarov fire and the
+# Gonzalez landing are framed via their 4 Dec reporting/angle, not as if
+# the underlying event itself fell on 4 Dec where it did not).
+# Fields mirror data04.py: region, kicker, headline, summary, scene
+# (drawn-picture key), pin (map pin number, 0 = no pin), utc (hour or None).
+# NOTE: render04.py imports `data04`; to use this file the parent session
+# either replaces data04.py with this content or re-points the import.
 
 LEADS = [
     {
         "region": "EUROPE",
-        "kicker": "KYIV  •  WAR IN UKRAINE",
-        "headline": "KYIV MALL HIT AS RUSSIA STRIKES FOR THIRD DAY",
-        "summary": "At least 25 killed across Ukraine; Kyiv declares 4 December a day of mourning.",
+        "kicker": "KYIV  •  DAY OF MOURNING",
+        "headline": "KYIV MOURNS AFTER THREE DAYS OF STRIKES",
+        "summary": "Oasis mall hit kills 4–5; UN counts 33 dead in three days of attacks.",
         "scene": "kyiv",
         "pin": 1,
-        "utc": 3,
+        "utc": 6,
     },
     {
         "region": "MARKETS",
-        "kicker": "CRYPTO  •  QUANTUM WARNING",
-        "headline": "BITCOIN CRASHES 14% TO $51,000",
-        "summary": "Lowest since August 2024 after the US quantum-encryption warning; $2bn+ in longs liquidated.",
+        "kicker": "CRYPTO  •  QUANTUM FEARS",
+        "headline": "BITCOIN SLIDES TOWARD $50,000",
+        "summary": "Down 15% in 48 hours on the AI-encryption warning; ETFs see $715.6m outflows.",
         "scene": "bitcoin",
         "pin": 2,
-        "utc": 14,
+        "utc": 9,
     },
     {
-        "region": "NORTH AMERICA",
-        "kicker": "WASHINGTON  •  SENATE HEARING",
-        "headline": "NVIDIA CHIEF GRILLED IN THE SENATE",
-        "summary": "Jensen Huang admits an affair and faces questions on chips diverted to China; DOJ subpoenas Nvidia.",
-        "scene": "senate",
-        "pin": 3,
-        "utc": 18,
+        "region": "LATIN AMERICA",
+        "kicker": "CARACAS  •  RETURN FROM EXILE",
+        "headline": "GONZÁLEZ RETURNS TO VENEZUELA",
+        "summary": "Exiled election winner lands in Caracas after two years; crowds chant 'elections now'.",
+        "scene": "flag",
+        "pin": 13,
+        "utc": 6,
     },
 ]
 
 PANELS = [
     {
-        "region": "EAST ASIA",
-        "headline": "KIM ENDS CHINA VISIT AFTER MEETING XI",
-        "summary": "Kim ends his Beijing state visit.",
-        "scene": "summit",
-        "pin": 4,
-        "utc": 8,
+        "region": "EUROPE",
+        "headline": "FIVE DIE IN SAROV NUCLEAR CENTRE FIRE",
+        "summary": "Fire at arms-research site; no radiation risk.",
+        "scene": "nuclear",
+        "pin": 14,
+        "utc": 3,
+    },
+    {
+        "region": "N. AMERICA",
+        "headline": "HUANG GRILLED IN THE SENATE",
+        "summary": "Nvidia chief pressed on 'smuggled' chips.",
+        "scene": "senate",
+        "pin": 3,
+        "utc": 18,
     },
     {
         "region": "SOUTH ASIA",
@@ -49,6 +64,14 @@ PANELS = [
         "scene": "parliament",
         "pin": 5,
         "utc": 11,
+    },
+    {
+        "region": "EAST ASIA",
+        "headline": "KIM ENDS CHINA VISIT AFTER MEETING XI",
+        "summary": "Kim ends his Beijing state visit.",
+        "scene": "summit",
+        "pin": 4,
+        "utc": 8,
     },
     {
         "region": "CLIMATE",
@@ -84,11 +107,11 @@ PANELS = [
     },
     {
         "region": "SPORT",
-        "headline": "GUKESH DRAWS GAME 8, TRAILS 3–5",
-        "summary": "Champion holds Sindarov; Game 9 today.",
+        "headline": "GAME 9 TODAY AS SINDAROV LEADS 5–3",
+        "summary": "Gukesh needs a win in Geneva today.",
         "scene": "chess",
         "pin": 9,
-        "utc": 16,
+        "utc": 14,
     },
     {
         "region": "MIDDLE EAST",
@@ -107,76 +130,65 @@ PANELS = [
         "utc": 5,
     },
     {
-        "region": "NORTH AMERICA",
-        "headline": "FORT HOOD EXECUTION PAUSED",
-        "summary": "Judge halts firing squad; high court asked to act.",
+        "region": "EAST ASIA",
+        "headline": "ABBY CHOI VERDICT: EX-HUSBAND GUILTY",
+        "summary": "Court convicts ex-husband and in-laws.",
         "scene": "gavel",
-        "pin": 12,
-        "utc": 20,
-    },
-    {
-        "region": "AFRICA",
-        "headline": "SENEGAL BOAT TRAGEDY PROBED",
-        "summary": "Record 15,754 reached Canaries in Nov.",
-        "scene": "boat",
-        "pin": 13,
-        "utc": 15,
-    },
-    {
-        "region": "TECH",
-        "headline": "TECH FIRMS URGE AI SECURITY OVERHAUL",
-        "summary": "Anthropic delays its next model by six weeks.",
-        "scene": "shield",
-        "pin": 0,
-        "utc": 19,
+        "pin": 15,
+        "utc": 4,
     },
 ]
 
-# Digest: one line each, region + headline + short clause.
+# Digest: one line each, region + headline + short clause. 26 lines:
+# 2 columns x 13 rows (render change: 13 rows, 13 px leading).
 DIGEST = [
-    ("EUROPE", "Zelensky offers a ceasefire along the front line as the Kremlin hopes for talks."),
+    ("EUROPE", "Zelensky offers a ceasefire along the front line; Kremlin hopes for talks."),
     ("N. AMERICA", "Trump signs the affordability and jobs act; permit reviews cut to about two years."),
-    ("MARKETS", "Fed seen hiking 25bp on 9 Dec — 92% priced; US payrolls due today."),
+    ("MARKETS", "Fed seen hiking 25bp on 9 Dec — 92% priced; payrolls due 13:30 UTC, ~90k expected."),
     ("MARKETS", "Stocks rally for a sixth day; Nikkei up 1.6%, Asia-Pacific leads."),
     ("MARKETS", "Gold hits $3,679.59; silver climbs to $45.43."),
-    ("MARKETS", "Strategy shares fall 17%; unrealised Bitcoin loss now $19.7bn."),
-    ("MARKETS", "Spot Bitcoin ETFs take in $190m, ending a 10-day outflow streak."),
+    ("MARKETS", "Strategy shares fall 17%; Bitcoin ETFs see $715.6m outflows."),
+    ("MARKETS", "Oil slides $2.50 on oversupply; Brent $92.94, WTI $84.36."),
+    ("MARKETS", "Billionaires' wealth hits a record near $20tn, UBS says."),
     ("EUROPE", "UK welfare systems offline after a cyberattack on the benefits department."),
+    ("EUROPE", "Russia summons UK and French envoys over a leaked leaders' call tape."),
+    ("EUROPE", "EU states agree a watered-down asylum relocation pool for 2027."),
+    ("EUROPE", "Serbia's ruling party to boycott the 27 Dec presidential election."),
+    ("MIDDLE EAST", "Hormuz fighting fiercest since summer; Iran said to hit 15 ships, down 3 US drones."),
+    ("MIDDLE EAST", "Eisenkot has until Sunday to form a government; Trump: no Iran strike till then."),
+    ("N. AMERICA", "Fort Hood firing-squad execution paused; Supreme Court asked to act."),
+    ("N. AMERICA", "New York City to ban fast e-bikes after fatal crashes."),
     ("EAST ASIA", "China cracks down on microdrama tropes as the industry booms."),
-    ("CULTURE", "Bad Bunny tops Spotify 2026 with nearly 20 billion streams."),
-    ("SCIENCE", "Japanese robot solves a Rubik's Cube in 0.0810 seconds — a world record."),
+    ("EAST ASIA", "China proposes rules on people falling in love with robots."),
     ("SOUTH ASIA", "Sheikh Hasina says she plans to return to Bangladesh around 16 Dec."),
-    ("EUROPE", "Macron urges firms to keep hiring young workers despite AI."),
     ("SOUTH ASIA", "Nepal's August-flood death toll rises to 5,366."),
     ("SOUTH ASIA", "ADB approves a $350m education package for Bangladesh."),
-    ("SOUTH ASIA", "Nepal launches Kathmandu Valley Vision 2040."),
-    ("EUROPE", "Sweden signals continued strategic partnership with India."),
-    ("SPORT", "Gagan Narang elected Indian Olympic Association president."),
-    ("SOUTH ASIA", "Flipkart names Rohit Bhagat as new chief executive."),
-    ("SOUTH ASIA", "Four tigers found dead at a Maharashtra wildlife sanctuary."),
-    ("CULTURE", "India Biennale 2026 opens in New Delhi — 108 days of art."),
-    ("MIDDLE EAST", "US issues new security alerts for Kuwait over Houthi and Iran threats."),
-    ("EUROPE", "Berlin invites a Russian diplomat while pledging more missiles to Ukraine."),
+    ("CULTURE", "Bad Bunny tops Spotify 2026 with nearly 20 billion streams."),
+    ("SCIENCE", "Japanese robot solves a Rubik's Cube in 0.0810 seconds — a world record."),
+    ("SCIENCE", "Gaia telescope maps the Milky Way in record detail."),
+    ("OCEANIA", "Woolworths misled shoppers with fake discounts, Australian court rules."),
     ("LATIN AMERICA", "Crime gangs tighten their grip across the Brazilian Amazon."),
 ]
 
-# Region counts, consolidated into 11 region groups (each story counted once;
-# India Biennale counted under South Asia, not Culture).
+# Region counts, consolidated into 13 region groups (each story counted once).
 REGION_COUNTS = [
-    ("Europe", 8),
-    ("South Asia", 8),
-    ("Markets", 6),
-    ("N. America", 3),
-    ("Middle East", 3),
-    ("East Asia", 2),
-    ("Africa", 2),
-    ("Sport & Culture", 3),
-    ("Science & Tech", 2),
+    ("Europe", 9),
+    ("Markets", 7),
+    ("S. Asia", 4),
+    ("N. Am.", 4),
+    ("M. East", 4),
+    ("E. Asia", 4),
+    ("LatAm", 2),
+    ("Science", 2),
+    ("Africa", 1),
+    ("Sport", 1),
     ("Climate", 1),
-    ("Latin Am.", 1),
+    ("Culture", 1),
+    ("Oceania", 1),
 ]
 
-# Stories deliberately left out because they are NOT 4 December news.
+# Stories deliberately left out because they are NOT 4 December news
+# (same fence as the morning edition; the DATE CHECK box draws these).
 LEFT_OUT = [
     "Aleutian M7.4 quake + tsunami warning — Sun 29 Nov (a rival lead uses it as 4 Dec news)",
     "Aleutian M5.7 aftershock near Adak — 3 Dec",
@@ -187,14 +199,14 @@ LEFT_OUT = [
 ]
 
 TIMELINE = [
-    (3, "Kyiv mall strike in third day of attacks"),
-    (5, "M5.5 quake in Turkey's Çorum"),
-    (9, "UN: strongest El Niño on record to peak"),
+    (3, "Five die in Sarov nuclear centre fire"),
+    (5, "González returns to Venezuela"),
+    (8, "Bitcoin slides toward $50,000"),
+    (9, "UN: strongest El Niño on record"),
     (11, "India passes women's reservation bills"),
-    (14, "Bitcoin crashes 14% to $51,000"),
-    (18, "Huang grilled in US Senate"),
-    (20, "Fort Hood execution paused"),
+    (13, "US jobs report due; Fed hike 92% priced"),
+    (14, "Chess Game 9: Sindarov v Gukesh"),
 ]
 
-TOTAL_STORIES = len(LEADS) + len(PANELS) + len(DIGEST)  # 39
+TOTAL_STORIES = len(LEADS) + len(PANELS) + len(DIGEST)  # 41
 PICTURED = len(LEADS) + len(PANELS)  # 15

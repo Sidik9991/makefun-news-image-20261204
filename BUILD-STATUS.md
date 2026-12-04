@@ -93,5 +93,10 @@ Changes made because of this UJI:
 
 ## Repo / submit
 
-- Commit: (filled after push)
+- Commit: `73428fba654cc267e54c416f34466b61268c1ee5` (first push) + `.gitignore`
+  follow-up for `kit/` (final HEAD filled after push)
+- Pushed to https://github.com/Sidik9991/makefun-news-image-20261204 (public);
+  ls-remote HEAD == local HEAD verified; GitHub About verified: homepage
+  https://make.fun/bounty/news-image-20261204, topics makefun / news-image /
+  world-news, description mentions make.fun. Keypair NOT in repo (gitignored).
 - Status: built + verified + UJI passed. Bundle / check / submit by parent session.

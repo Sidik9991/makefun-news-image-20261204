@@ -93,8 +93,10 @@ Changes made because of this UJI:
 
 ## Repo / submit
 
-- Commit: `73428fba654cc267e54c416f34466b61268c1ee5` (first push) + `.gitignore`
-  follow-up for `kit/` (final HEAD filled after push)
+- Commits: `73428fba654cc267e54c416f34466b61268c1ee5` (entry) and
+  `71fcc905b436f08e8ce7aee69f188204c7446fcc` (.gitignore for kit/ + status
+  record). Final HEAD is reported by the build session, not in this file
+  (a file cannot name the commit that contains it).
 - Pushed to https://github.com/Sidik9991/makefun-news-image-20261204 (public);
   ls-remote HEAD == local HEAD verified; GitHub About verified: homepage
   https://make.fun/bounty/news-image-20261204, topics makefun / news-image /

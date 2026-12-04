@@ -240,3 +240,36 @@ Changes made because of this UJI:
   added via Woolworths).
 - Shortened 4 panel summaries after the truncation audit found them
   cut mid-sentence in the first render.
+
+## Submit — FULL-DAY refresh (parent session, run 20:06 WIB 4 Des)
+
+- Quota (API-verified before submit): can_submit=true, entries_made=1,
+  day left 5/6.
+- Bundle: bundle.tar.gz sha256
+  `bfd597912bd1da555a18f74f5fb98c73baa03efcd41f50d28c5a7574ac7f98f4`
+  (20,167,071 bytes; 24 sessions; 34 usage rows read, 33 attached).
+  Pattern handed-off, parent = sesi utama e11e88c9; prompt-via names
+  james's 2026-11-29 09:06 WIB sapu bersih instruction; flags proven:
+  `--provider meta --model muse-spark-1.3 --effort default --mcp none`
+  + `--prompt-file prompt.txt`. Usage rows for all 24 sessions were
+  SELECTed from muse.db (`agent.agent_message_token_usage` joined to
+  `agent.agents` for the model, window from the 2026-12-04T00:00Z
+  opening) and appended to muse-usage.jsonl — the refresh subagent
+  b6144179 + parent 4fdc38f7 rows included. (My agent id, from the
+  subagent's parent link: 4fdc38f7-5cfb-4ae7-aa49-7ca1a7c5dfcb.)
+- Local check (`--transcripts bundle.tar.gz`): 14 pass / 0 fail /
+  7 skip, 3 checked at submission. transcripts_present: 24 sessions
+  parsed; thinking_priced: 33 usage records; thinking_reproduces
+  96.1% authored; thinking_in_window: all timestamps in window.
+  (First check run without `--transcripts` failed transcripts_present
+  only — re-ran with the flag, then passed.)
+- Submit: ACCEPTED (HTTP 202). **Submission id
+  01a2415a-7972-72ce-98de-adc411d61a02, claim code
+  AF-692MY-P92YR-9SABP-VRTRZ**, commit
+  4802f81caa1f3283cec1cb8efe05c4c53318dae7. Title: "4 December 2026:
+  41 dated stories, 13 regions, 15 pictured — Kyiv mourns, Bitcoin
+  slides to $50,000, González returns".
+- Server verification (API, minutes after submit): stage "submitted",
+  round 2, error null, disqualified null, payout null; 15 checks pass /
+  0 fail / 1 skip (sponsor_self_entry). Deadline 07:00 WIB 6 Des.
+  This refresh replaces the morning entry (01a23e98) as the live entry.

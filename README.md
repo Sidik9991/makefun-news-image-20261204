@@ -1,4 +1,4 @@
-# The World in One Day — Friday 4 December 2026 (morning edition)
+# 4 December 2026: 39 dated stories, 11 regions, 15 pictured — Kyiv mall hit, Bitcoin −14%, Huang grilled
 
 [![make.fun](https://make.fun/badge/news-image-20261204.svg)](https://make.fun/bounty/news-image-20261204)
 [![rank](https://make.fun/badge/news-image-20261204/Sidik9991/makefun-news-image-20261204/rank.svg)](https://make.fun/bounty/news-image-20261204)

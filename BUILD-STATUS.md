@@ -102,3 +102,12 @@ Changes made because of this UJI:
   https://make.fun/bounty/news-image-20261204, topics makefun / news-image /
   world-news, description mentions make.fun. Keypair NOT in repo (gitignored).
 - Status: built + verified + UJI passed. Bundle / check / submit by parent session.
+
+## Submit (parent session, run 07:06 WIB 4 Des)
+
+- Bundle: bundle.tar.gz sha256 9b6bcb753b59095b4118e2bb75d1bffbc5665a5f7e0c4a3d9fc3a6fcf6621b70 (2 usage rows attached: parent 7cf13d05 + subagent f40637bf; flags proven: --prompt-origin scheduled --provider meta --model muse-spark-1.3 --effort default --mcp none). First bundle failed "run record is not whole" (missing --provider/--effort) — fixed with proven flags.
+- Title fix before submit: README title duplicated live #1 dennis-design ("The World in One Day — Friday 4 December 2026"); changed to spec-sheet title "4 December 2026: 39 dated stories, 11 regions, 15 pictured — Kyiv mall hit, Bitcoin −14%, Huang grilled", commit 1f41c1b0e22c, ls-remote == HEAD.
+- Check lokal: 14 pass / 0 fail / 7 skip.
+- Submit: first attempt refused (commit short sha); resubmitted with full sha → ACCEPTED.
+- Submission id 01a23e98-cda1-751b-a3a8-0093b4085aee, claim AF-9GJFT-X6QKH-NMFRN-5Z3JS, commit 1f41c1b0e22c.
+- Verifikasi server: stage checked, round 1, 29 checks pass / 0 fail, error null, disqualified null, payout null. Deadline 07:00 WIB 6 Des. Refresh full-day ~19:00 WIB sesuai checklist lessons.
